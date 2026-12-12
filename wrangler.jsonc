@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "job-hunt-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d88e62b4-d780-4062-ad27-59604095eae2",
       "migrations_dir": "migrations"
     }
   ],
