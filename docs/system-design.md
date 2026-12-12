@@ -42,7 +42,7 @@ flowchart TD
     subgraph Delivery["Email Relay & Inboxes"]
         Digest -->|"HTTPS POST + APPS_SCRIPT_SECRET + digestId"| GAS["Google Apps Script Web App (GmailApp)"]
         GAS -->|"SPF/DKIM/DMARC Native Gmail"| Inbox1["maneeshmanumaps@gmail.com"]
-        GAS -->|"SPF/DKIM/DMARC Native Gmail"| Inbox2["maneeshmanu002@gmail.com"]
+        GAS -->|"SPF/DKIM/DMARC Native Gmail"| Inbox2["ss.shilpasivadas@gmail.com"]
     end
 ```
 

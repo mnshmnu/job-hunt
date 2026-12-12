@@ -43,7 +43,7 @@
     ]
   },
   "vars": {
-    "RECIPIENT_EMAILS": "maneeshmanumaps@gmail.com,maneeshmanu002@gmail.com",
+    "RECIPIENT_EMAILS": "maneeshmanumaps@gmail.com,ss.shilpasivadas@gmail.com",
     "LLM_PROVIDER": "workers-ai",
     "MIN_COMPANY_RATING": "6.5",
     "DIGEST_TOP_N_PER_PROFILE": "10"
