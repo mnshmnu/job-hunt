@@ -10,7 +10,7 @@ const TECH_ROLE_KEYWORDS = [
 ];
 
 const EXCLUDED_NON_TECH_ROLES = [
-  /\b(sales\s+representative|account\s+executive|business\s+development|customer\s+support|recruiter|hr\s+manager|copywriter|graphic\s+designer|seo\s+specialist)\b/i,
+  /\b(sales\s+representative|account\s+executive|business\s+development|customer\s+support|technical\s+support|support\s+engineer|recruiter|hr\s+manager|copywriter|graphic\s+designer|seo\s+specialist)\b/i,
 ];
 
 const INDIA_OR_GLOBAL_REMOTE_LOCATION = [

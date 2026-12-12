@@ -322,7 +322,7 @@ async function main() {
       const targetFlag = localDb ? "--local" : "--remote";
       execFileSync(
         "npx",
-        ["wrangler", "d1", "execute", "job-hunt-db", targetFlag, "--file", tmpSql],
+        ["wrangler", "d1", "execute", "job-hunt-db", targetFlag, "--yes", "--file", tmpSql],
         { cwd: rootDir, stdio: "inherit" }
       );
     } finally {

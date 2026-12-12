@@ -29,6 +29,23 @@ const UPCOMING_PATTERNS = [
 
 const GATE_PAPERS = ["CS", "DA", "EC", "EE", "ME", "CE", "IN", "CH", "PI", "AE"];
 
+const RELEVANT_CS_IT_PSU_HINT =
+  /\b(computer\s+science|cse|cs\s*\/\s*it|\bit\b|information\s+technology|software|data\s+science|artificial\s+intelligence|\bai\b|\bml\b|cyber|informatics|scientific\s+officer|scientist\s*['’]?(?:sc|b)|engineering\s+graduates|executive\s+trainee|management\s+trainee|graduate\s+engineer)\b/i;
+
+const NON_CS_BRANCH_OR_LOW_QUAL_HINT =
+  /\b(mechanical|civil|electrical|instrumentation|chemical|metallurgy|mining|petroleum|textile|marine|biotech|medical|doctor|mbbs|nurse|nursing|pharmacist|pharmacy|law\s+officer|chartered\s+accountant|\bca\b|company\s+secretary|clerk|peon|driver|stenographer|7th|8th|10th|12th|\biti\b|diploma\s+only|tradesman|technician\s+b)\b/i;
+
+export function isNonRelevantPsuBranchOrQual(
+  title: string,
+  text: string
+): boolean {
+  const combined = `${title} ${text}`;
+  if (RELEVANT_CS_IT_PSU_HINT.test(combined)) {
+    return false;
+  }
+  return NON_CS_BRANCH_OR_LOW_QUAL_HINT.test(combined);
+}
+
 export function isContractualPsuRole(title: string, text: string): boolean {
   const combined = `${title} ${text}`;
   return CONTRACTUAL_PATTERNS.some((re) => re.test(combined));
@@ -150,6 +167,19 @@ export function evaluatePsuHardFilters(
       pass: false,
       reason: `Candidate age (${candidateAge}) exceeds max age (${job.maxAge})`,
       requirementsNote: `Max age ${job.maxAge}`,
+    };
+  }
+
+  const profileHasCsIt = profile.degrees.some((d) =>
+    /\b(computer|cs|it|information\s+technology|data\s+science|ai|software)\b/i.test(
+      d.field
+    )
+  );
+  if (profileHasCsIt && isNonRelevantPsuBranchOrQual(job.title, job.summaryText)) {
+    return {
+      pass: false,
+      reason: "Non-CS/IT branch or non-engineering qualification",
+      requirementsNote: "Branch/Qual mismatch",
     };
   }
 

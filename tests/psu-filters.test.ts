@@ -124,6 +124,22 @@ describe("PSU filters", () => {
     expect(eligible.pass).toBe(true);
   });
 
+  it("excludes non-CS branches like Mechanical/Civil and 7th/10th/ITI posts", () => {
+    const mechJob: NormalizedJob = {
+      ...basePsuJob,
+      maxAge: null,
+      title: "KRCL Deputy Chief Mechanical Engineer Vacancy - 7th Pass",
+      summaryText: "Mechanical Engineering post",
+    };
+    const res = evaluatePsuHardFilters(
+      mechJob,
+      baseProfile,
+      new Date("2026-12-12T00:00:00Z")
+    );
+    expect(res.pass).toBe(false);
+    expect(res.reason).toContain("Non-CS/IT");
+  });
+
   it("flags upcoming/advance PSU notices", () => {
     expect(
       isUpcomingPsuNotice("Advance Notice for IOCL Recruitment via GATE 2027", "")

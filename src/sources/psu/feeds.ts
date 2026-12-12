@@ -36,39 +36,15 @@ export const PSU_SOURCES: PsuSourceConfig[] = [
     kind: "html_links",
   },
   {
-    id: "psu:drdo_rac",
-    org: "DRDO-RAC",
-    url: "https://rac.gov.in/",
-    kind: "html_links",
-  },
-  {
     id: "psu:cdac",
     org: "C-DAC",
     url: "https://www.cdac.in/index.aspx?id=job",
     kind: "html_links",
   },
   {
-    id: "psu:bel",
-    org: "BEL",
-    url: "https://bel-india.in/careers/",
-    kind: "html_links",
-  },
-  {
     id: "psu:ntpc",
     org: "NTPC",
     url: "https://careers.ntpc.co.in/",
-    kind: "html_links",
-  },
-  {
-    id: "psu:iocl",
-    org: "IOCL",
-    url: "https://iocl.com/latest-job",
-    kind: "html_links",
-  },
-  {
-    id: "psu:bhel",
-    org: "BHEL",
-    url: "https://careers.bhel.in/",
     kind: "html_links",
   },
   {
@@ -81,12 +57,6 @@ export const PSU_SOURCES: PsuSourceConfig[] = [
     id: "psu:barc",
     org: "BARC",
     url: "https://www.barc.gov.in/careers/recruitment.html",
-    kind: "html_links",
-  },
-  {
-    id: "psu:employmentnews",
-    org: "Employment News",
-    url: "https://employmentnews.gov.in/NewEmp/MoreNews.aspx",
     kind: "html_links",
   },
 ];
@@ -267,8 +237,10 @@ export async function fetchPsuSourceJobs(
 }> {
   const res = await fetch(source.url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; JobHuntAgent/1.0)",
+      "User-Agent":
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
     },
     cf: { cacheTtl: 3600 },
   });

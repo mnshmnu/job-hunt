@@ -201,7 +201,7 @@ export function computeDeterministicFallbackScore(
   profile: CandidateProfile
 ): number {
   const haystack = `${job.title} ${job.summaryText}`.toLowerCase();
-  let score = job.track === "psu" ? 60 : 50;
+  let score = job.track === "psu" ? 50 : 48;
 
   for (const skill of profile.skills) {
     if (skill.length >= 2 && haystack.includes(skill.toLowerCase())) {
@@ -209,12 +209,16 @@ export function computeDeterministicFallbackScore(
     }
   }
   for (const role of profile.targetRoles) {
-    if (role.length >= 3 && haystack.includes(role.toLowerCase())) {
+    if (role.length >= 4 && role.toLowerCase() !== "engineer" && haystack.includes(role.toLowerCase())) {
       score += 10;
     }
   }
   for (const deg of profile.degrees) {
-    if (deg.field && haystack.includes(deg.field.toLowerCase())) {
+    const fieldWords = deg.field
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4 && w !== "engineering" && w !== "science");
+    if (fieldWords.some((w) => haystack.includes(w))) {
       score += 12;
     }
   }
