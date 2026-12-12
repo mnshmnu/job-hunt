@@ -27,9 +27,19 @@ export async function sendDigestEmail(
       }),
     });
 
+    const bodyText = await res.text();
     if (!res.ok) {
-      const body = await res.text();
-      throw new Error(`Apps Script relay failed (${res.status}): ${body}`);
+      throw new Error(`Apps Script relay failed (${res.status}): ${bodyText}`);
+    }
+    try {
+      const parsed = JSON.parse(bodyText) as { ok?: boolean; error?: string };
+      if (parsed.ok === false) {
+        throw new Error(`Apps Script relay error: ${parsed.error ?? bodyText}`);
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message.startsWith("Apps Script relay error:")) {
+        throw err;
+      }
     }
     return { provider: "apps-script", status: "sent" };
   }
