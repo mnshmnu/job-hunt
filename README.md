@@ -2,6 +2,8 @@
 
 Automated, $0/free-tier Cloudflare Workers + Queues + D1 + Workers AI pipeline that discovers Indian Govt/PSU openings and global/India SWE & AI roles, matches them against two local resumes, and emails a combined digest every 3 days at **8:00 AM IST (`02:30 UTC`)**.
 
+See [docs/system-design.md](docs/system-design.md) for the full architecture, sequence, and D1 database diagrams.
+
 ## Setup
 
 1. **Login & Create Cloudflare Resources**
