@@ -1,0 +1,50 @@
+[
+  {
+    "id": "husband",
+    "label": "Maneesh",
+    "resumeFile": "husband.pdf",
+    "dob": "1996-05-15",
+    "gate": {
+      "qualified": false,
+      "papers": ["CS", "DA"]
+    },
+    "psuPreferences": {
+      "enabled": true,
+      "includeGate": false,
+      "includeNonGate": true,
+      "excludeContractual": true,
+      "preferredLocations": ["India"]
+    },
+    "techPreferences": {
+      "enabled": true,
+      "includeRemoteContract": true,
+      "includePartTime": true,
+      "includeFullTime": true,
+      "preferredLocations": ["India", "Remote"]
+    }
+  },
+  {
+    "id": "wife",
+    "label": "Wife",
+    "resumeFile": "wife.pdf",
+    "dob": "1997-08-20",
+    "gate": {
+      "qualified": false,
+      "papers": []
+    },
+    "psuPreferences": {
+      "enabled": true,
+      "includeGate": false,
+      "includeNonGate": true,
+      "excludeContractual": true,
+      "preferredLocations": ["India"]
+    },
+    "techPreferences": {
+      "enabled": true,
+      "includeRemoteContract": true,
+      "includePartTime": true,
+      "includeFullTime": true,
+      "preferredLocations": ["India", "Remote"]
+    }
+  }
+]

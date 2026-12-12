@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "job-hunt-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "job-hunt-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "INGEST_QUEUE", "queue": "job-hunt-ingest" },
+      { "binding": "MATCH_QUEUE", "queue": "job-hunt-match" }
+    ],
+    "consumers": [
+      {
+        "queue": "job-hunt-ingest",
+        "max_batch_size": 4,
+        "max_batch_timeout": 5,
+        "max_retries": 2
+      },
+      {
+        "queue": "job-hunt-match",
+        "max_batch_size": 2,
+        "max_batch_timeout": 5,
+        "max_retries": 2
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "45 1 * * *",
+      "0 2 * * *",
+      "30 2 * * *"
+    ]
+  },
+  "vars": {
+    "RECIPIENT_EMAILS": "maneeshmanumaps@gmail.com,maneeshmanu002@gmail.com",
+    "LLM_PROVIDER": "workers-ai",
+    "MIN_COMPANY_RATING": "6.5",
+    "DIGEST_TOP_N_PER_PROFILE": "10"
+  }
+}

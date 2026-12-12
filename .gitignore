@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+resumes/*.pdf
+resumes/*.docx
+resumes/*.txt
+resumes/*.md
+!resumes/README.md
+resumes/profiles.meta.json
+resumes/parsed.*.json
+.resume-sync-state.json
