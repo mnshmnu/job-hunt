@@ -42,12 +42,6 @@ export const PSU_SOURCES: PsuSourceConfig[] = [
     kind: "html_links",
   },
   {
-    id: "psu:ntpc",
-    org: "NTPC",
-    url: "https://careers.ntpc.co.in/",
-    kind: "html_links",
-  },
-  {
     id: "psu:nielit",
     org: "NIELIT / NIC",
     url: "https://www.nielit.gov.in/recruitments",
